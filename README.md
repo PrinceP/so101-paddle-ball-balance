@@ -22,8 +22,18 @@ The same checkpoint also runs in the Cyberwave RL task's own export under [mjlab
 (MuJoCo Warp, GPU): the ball stayed on the paddle for the full 10 s in 256 of 256 environments
 (`scripts/test_cyberwave_task.py`).
 
-This policy assumes stiff servos and no control delay. `--servo-rand --max-latency 2 --act-hist 3`
-trains a variant with soft, randomized servos and latency.
+This policy assumes stiff servos and no control delay. `weights/ppo_v2_robust` (30M steps, 61 minutes,
+`--servo-rand --max-latency 2 --act-hist 3`) was trained with soft, randomized servos and up to 2 steps of control
+latency. 200 held-out episodes per row, all with randomized servos and latency:
+
+| Disturbance | `ppo_v2_robust` success | `ppo_v1` success |
+|---|---|---|
+| Shoves of 0.10 m/s | 100% | 54% |
+| Shoves of 0.20 m/s | 98% | not measured |
+| Shoves of 0.30 m/s | 98.5% | not measured |
+
+`ppo_v2_robust` uses a 29-value observation (3 past actions), so it does not load into the Cyberwave task as it stands,
+which has the 19-value observation of `ppo_v1`.
 
 ## Quick start
 
