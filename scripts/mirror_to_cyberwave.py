@@ -2,7 +2,7 @@
 
     uv run python scripts/mirror_to_cyberwave.py runs/ppo_v1/final_agent.pt --seconds 20
 
-UNTESTED against the live platform. Uses the SDK's free "playground" mode: joint
+Uses the SDK's free "playground" mode: joint
 targets drive the digital twin only, no hardware and no cloud MuJoCo instance.
 (Do not switch the mode to "simulation"/"mujoco": that starts a billable instance.)
 
@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -35,23 +36,23 @@ def main():
     p.add_argument("--seconds", type=float, default=20.0)
     p.add_argument("--rate", type=float, default=10.0, help="twin updates per second")
     p.add_argument("--ball", action="store_true", help="also publish the ball twin's pose")
+    p.add_argument("--restore-zero", action="store_true", help="send the twin back to the all-zero pose at the end")
     p.add_argument("--dry-run", action="store_true", help="run the sim and print what would be sent")
     a = p.parse_args()
 
-    from evaluate import load_policy  # same folder
+    sys.path.insert(0, str(Path(__file__).parent))
+    from evaluate import load_policy
 
     args_file = a.checkpoint.parent / "args.json"
     kw = json.loads(args_file.read_text())["env_kwargs"]
-    env = PaddleBalanceEnv(**kw)
+    env = PaddleBalanceEnv(light=True, **kw)
     act = load_policy(a.checkpoint, env)
 
     arm = ball = None
     if not a.dry_run:
-        load_dotenv(ROOT / ".env")
-        os.environ.setdefault("CYBERWAVE_BASE_URL", os.environ["CYBERWAVE_API_BASE_URL"])
-        from cyberwave import Cyberwave
+        from cw import clients
 
-        cw = Cyberwave()
+        cw, _ = clients()
         cw.affect("playground", environment_id=ENVIRONMENT_UUID)
         arm = cw.twin(twin_id=ARM_TWIN_UUID)
         ball = cw.twin(twin_id=BALL_TWIN_UUID) if a.ball else None
@@ -74,6 +75,11 @@ def main():
         if term or trunc:
             obs, _ = env.reset()
         time.sleep(max(0.0, 0.02 - (time.perf_counter() - t0)))  # real time
+    if arm is not None and a.restore_zero:
+        arm.joints.set({name: 0.0 for name in JOINTS})
+        time.sleep(1.0)
+        print("arm twin returned to its zero pose")
+    print("done")
 
 
 if __name__ == "__main__":

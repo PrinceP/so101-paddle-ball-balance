@@ -20,3 +20,4 @@ export/api/env.json
 *.egg-info/
 !media/*.mp4
 !weights/**/*.pt
+.venv-mjlab/

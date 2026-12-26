@@ -4,7 +4,26 @@ An SO-101 arm holding a table-tennis paddle learns to keep a ping-pong ball on i
 The scene is a [Cyberwave](https://cyberwave.com) environment exported to MuJoCo; the
 policy is trained locally with PPO ([skrl](https://skrl.readthedocs.io)) on parallel CPU sims.
 
-Status: work in progress for the Cyberwave hackathon (Simulation Track).
+Built for the Cyberwave hackathon (Simulation Track). Demo video: [`media/demo.mp4`](media/demo.mp4).
+
+## Results
+
+Policy `weights/ppo_v1` (skrl PPO, 15M steps, about 25 minutes on a laptop CPU), 200 held-out episodes per row:
+
+| Disturbance | Success | Ball dropped |
+|---|---|---|
+| Shoves of 0.10 m/s every 2.5 s (as trained) | 100% | 0% |
+| Shoves of 0.20 m/s | 100% | 0% |
+| Shoves of 0.30 m/s | 23.5% | 76.5% |
+
+Baselines on the same task: holding still keeps the ball 1.1 s on average, random actions 0.5 s.
+
+The same checkpoint also runs in the Cyberwave RL task's own export under [mjlab](https://github.com/mujocolab/mjlab)
+(MuJoCo Warp, GPU): the ball stayed on the paddle for the full 10 s in 256 of 256 environments
+(`scripts/test_cyberwave_task.py`).
+
+This policy assumes stiff servos and no control delay. `--servo-rand --max-latency 2 --act-hist 3`
+trains a variant with soft, randomized servos and latency.
 
 ## Quick start
 
@@ -13,7 +32,15 @@ uv sync
 uv run python scripts/check_env.py                          # sanity checks, no training
 uv run python scripts/train.py --name ppo_v1 --total-steps 15e6
 uv run tensorboard --logdir runs
-uv run python scripts/evaluate.py runs/ppo_v1/final_agent.pt --episodes 100 --video demo.mp4
+uv run python scripts/evaluate.py weights/ppo_v1/final_agent.pt --episodes 200
+uv run python scripts/make_demo.py weights/ppo_v1/final_agent.pt --out media/demo.mp4
+```
+
+To run the Cyberwave task export under mjlab (separate environment, needs a CUDA GPU):
+
+```bash
+uv venv .venv-mjlab --python 3.12 && uv pip install --python .venv-mjlab/bin/python mjlab rlmodule && uv pip install --python .venv-mjlab/bin/python -e . --no-deps
+.venv-mjlab/bin/python scripts/test_cyberwave_task.py export/task_export_v2 --checkpoint weights/ppo_v1/final_agent.pt
 ```
 
 ## What is in here
@@ -26,7 +53,12 @@ uv run python scripts/evaluate.py runs/ppo_v1/final_agent.pt --episodes 100 --vi
 | `so101_balance/env.py` | Gymnasium environment (observations, actions, reward, randomization) |
 | `so101_balance/vec_env.py` | Batched multi-process envs and the skrl adapter |
 | `so101_balance/models.py` | Actor and critic networks |
-| `scripts/` | `check_env.py`, `train.py`, `evaluate.py`, `find_home.py` |
+| `scripts/` | `check_env.py`, `train.py`, `evaluate.py`, `make_demo.py`, `find_home.py` |
+| `cyberwave_task/` | The task code uploaded to the Cyberwave RL task (mjlab env config, custom action and observations, rewards, resets) |
+| `scripts/push_to_cyberwave.py` | Uploads `cyberwave_task/`, the specs and a checkpoint to the Cyberwave RL task |
+| `scripts/test_cyberwave_task.py` | Runs the Cyberwave task export locally under mjlab with a checkpoint |
+| `scripts/mirror_to_cyberwave.py` | Replays the policy and mirrors the arm onto the Cyberwave twin (playground mode) |
+| `export/task_export_v2/` | The Cyberwave RL task export after the push |
 | `SO101_REPAIR_HANDOFF.md` | Notes on the state of the Cyberwave RL task |
 
 ## Fixes applied to the exported scene (in memory, at load time)
