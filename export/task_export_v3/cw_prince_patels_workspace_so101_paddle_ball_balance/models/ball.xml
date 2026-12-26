@@ -1,0 +1,28 @@
+<mujoco model="env_2aa2bbab-04e8-4582-9b04-57572b289f60">
+  <compiler angle="radian" autolimits="true" assetdir="assets" />
+  <default>
+    <default class="robot">
+      <default class="motor">
+        <joint />
+        <motor gear="1" />
+      </default>
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2" density="0" />
+      </default>
+      <default class="collision">
+        <geom condim="3" contype="1" conaffinity="1" priority="1" group="3" solref="0.02 1" solimp="0.7 0.9 0.02" friction="0.6 0.005 0.005" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="e181ac5b84754c7b9789918da1b56431__ball_orange" rgba="1.0 0.5 0.1 1.0" />
+    </asset>
+  <worldbody>
+    <body name="e181ac5b84754c7b9789918da1b56431__ball" pos="0.017544781921855445 -0.4486829695855691 0.30241569793690865" quat="-0.09029349603414366 0.7100241985360929 -0.08810118002790845 -0.6927848902399656">
+      <joint name="ball__freejoint" type="free" />
+      <inertial mass="0.0027" pos="0.0 0.0 0.0" diaginertia="1e-06 1e-06 1e-06" />
+      <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="sphere" size="0.019999999999999993" material="e181ac5b84754c7b9789918da1b56431__ball_orange" />
+      <geom group="3" name="e181ac5b84754c7b9789918da1b56431__ball_geom" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="collision" type="sphere" size="0.019999999999999993" contype="1" conaffinity="1" friction="0.3 0.4 0.01" />
+    </body>
+    </worldbody>
+  </mujoco>

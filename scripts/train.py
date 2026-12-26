@@ -61,6 +61,7 @@ def main():
     p.add_argument("--torch-threads", type=int, default=4)
     p.add_argument("--reward-scale", type=float, default=0.1)
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--checkpoint-every", type=float, default=None, help="env steps between checkpoints (default: 10 per run)")
     # environment
     p.add_argument("--no-domain-rand", action="store_true")
     p.add_argument("--servo-rand", action="store_true")
@@ -112,7 +113,7 @@ def main():
         rewards_shaper=lambda r, *args, **kw: r * a.reward_scale,
         experiment=ExperimentCfg(
             directory=str(RUNS), experiment_name=a.name,
-            write_interval=a.rollout * 4, checkpoint_interval=max(timesteps // 10, a.rollout),
+            write_interval=a.rollout * 4, checkpoint_interval=max(int(a.checkpoint_every) // n, 1) if a.checkpoint_every else max(timesteps // 10, a.rollout),
         ),
     )
     agent = PPO(

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "strategies": {
+    "rl:ppo": {
+      "defaults": {
+        "total_steps": 8000000,
+        "num_envs": 512,
+        "num_envs_cpu": 64,
+        "rollout_steps": 24,
+        "epochs": 8,
+        "minibatches": 16,
+        "learning_rate": 0.0003,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "clip": 0.2,
+        "target_kl": 0.03,
+        "reward_scale": 0.1,
+        "init_std": 0.5,
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "eval_episodes": 200,
+        "seed": 0
+      },
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "total_steps": {
+            "type": "integer",
+            "minimum": 10000,
+            "maximum": 200000000,
+            "description": "Environment steps over all parallel environments"
+          },
+          "num_envs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192,
+            "description": "Parallel environments on a GPU node"
+          },
+          "num_envs_cpu": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512,
+            "description": "Cap on parallel environments on a CPU-only node"
+          },
+          "rollout_steps": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 2048
+          },
+          "epochs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "minibatches": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "learning_rate": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "gamma": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "gae_lambda": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "clip": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "target_kl": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 10
+          },
+          "reward_scale": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100
+          },
+          "init_std": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 5
+          },
+          "hidden_sizes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            }
+          },
+          "eval_episodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          }
+        }
+      }
+    }
+  }
+}

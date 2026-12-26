@@ -24,13 +24,14 @@ def main():
     _, rl = clients()
 
     for f in sorted(SRC.rglob("*")):
-        if f.is_file() and f.suffix in (".py", ".md") and "__pycache__" not in f.parts:
+        if f.is_file() and f.suffix in (".py", ".md", ".json") and "__pycache__" not in f.parts:
             rel = f.relative_to(SRC).as_posix()
             rl.upsert_source_file(TASK, rel, f.read_text())
             print("uploaded", rel)
 
     rl.set_action_spec(TASK, cyberwave_specs.ACTION_SPEC)
     rl.set_observation_spec(TASK, cyberwave_specs.OBSERVATION_SPEC)
+    rl._put(f"/api/v1/rl-tasks/{TASK}", json={"task_spec": cyberwave_specs.TASK_SPEC})
     print("specs saved")
     rl.regenerate_scene_cfg(TASK)
     t = rl._get(f"/api/v1/rl-tasks/{TASK}")

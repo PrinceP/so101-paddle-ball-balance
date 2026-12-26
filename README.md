@@ -4,7 +4,7 @@ An SO-101 arm holding a table-tennis paddle learns to keep a ping-pong ball on i
 The scene is a [Cyberwave](https://cyberwave.com) environment exported to MuJoCo; the
 policy is trained locally with PPO ([skrl](https://skrl.readthedocs.io)) on parallel CPU sims.
 
-Built for the Cyberwave hackathon (Simulation Track). Demo video: [`media/demo.mp4`](media/demo.mp4).
+Built for the Cyberwave hackathon (Simulation Track). Demo video: [`media/demo.mp4`](media/demo.mp4). Training progression: [`media/training_progress.mp4`](media/training_progress.mp4).
 
 ## Results
 
@@ -55,11 +55,25 @@ uv venv .venv-mjlab --python 3.12 && uv pip install --python .venv-mjlab/bin/pyt
 | `so101_balance/models.py` | Actor and critic networks |
 | `scripts/` | `check_env.py`, `train.py`, `evaluate.py`, `make_demo.py`, `find_home.py` |
 | `cyberwave_task/` | The task code uploaded to the Cyberwave RL task (mjlab env config, custom action and observations, rewards, resets) |
+| `cyberwave_task/training.py`, `training_options.json` | Cloud-training adapter: `run_training(job, output_dir, on_progress)`, a self-contained PyTorch PPO on the task's mjlab env, and its `rl:ppo` options |
+| `scripts/make_training_video.py` | Renders the training-progression video from the checkpoints of a run |
 | `scripts/push_to_cyberwave.py` | Uploads `cyberwave_task/`, the specs and a checkpoint to the Cyberwave RL task |
 | `scripts/test_cyberwave_task.py` | Runs the Cyberwave task export locally under mjlab with a checkpoint |
 | `scripts/mirror_to_cyberwave.py` | Replays the policy and mirrors the arm onto the Cyberwave twin (playground mode) |
 | `export/task_export_v2/` | The Cyberwave RL task export after the push |
 | `SO101_REPAIR_HANDOFF.md` | Notes on the state of the Cyberwave RL task |
+
+## Cloud training on Cyberwave
+
+`cyberwave_task/training.py` is what the `cyberwave-rl-task` cloud node calls. Run locally (GPU, mjlab) from the folder that
+holds the exported task package, the default recipe (8M steps, 512 envs) reached 100% success on 512 evaluation episodes:
+
+```bash
+python -m cw_prince_patels_workspace_so101_paddle_ball_balance.training --out /tmp/run
+```
+
+It has not been run on the Cyberwave cloud node yet. The shapes of `job`, `on_progress` and the return value are not
+publicly documented, so the adapter accepts the likely variants.
 
 ## Fixes applied to the exported scene (in memory, at load time)
 

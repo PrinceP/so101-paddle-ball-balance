@@ -1,0 +1,190 @@
+{
+  "contacts": {
+    "dropped": [],
+    "entities": {
+      "ball": {
+        "filters": {
+          "kept": [],
+          "kept_count": 0,
+          "moved_to_scene_count": 0
+        },
+        "include_contacts": false,
+        "sensors": {
+          "authored": [],
+          "created": [],
+          "skipped_reason": null
+        }
+      },
+      "robot": {
+        "filters": {
+          "kept": [
+            {
+              "body1": "a0f9c9585f564ed9ac75a2e7d0bd2636__base",
+              "body2": "a0f9c9585f564ed9ac75a2e7d0bd2636__shoulder",
+              "kind": "exclude"
+            }
+          ],
+          "kept_count": 1,
+          "moved_to_scene_count": 0
+        },
+        "include_contacts": false,
+        "sensors": {
+          "authored": [],
+          "created": [],
+          "skipped_reason": null
+        }
+      }
+    },
+    "policy": "Physics contact filtering (<contact><exclude>/<pair>) is always preserved: intra-entity entries stay in models/<entity>.xml, cross-entity entries are re-added at scene level by scene_cfg.py, and unresolvable entries are dropped with a reason. include_contacts only governs contact sensing: when true and no contact sensor targets the entity, a '<entity>__contacts' ContactSensorCfg is created.",
+    "scene_filters": [],
+    "totals": {
+      "dropped": 0,
+      "kept_in_entity_files": 1,
+      "moved_to_scene": 0,
+      "sensors_created": 0,
+      "source_filters": 1
+    }
+  },
+  "env_cfg_factory": "make_env_cfg",
+  "env_cfg_path": "env_cfg.py",
+  "environment_name": "Ping Pong Balance on SO101",
+  "environment_uuid": "2aa2bbab-04e8-4582-9b04-57572b289f60",
+  "generated_sha256": {
+    "__init__.py": "77bd9d4368abba8df50d77d04f27fb2389dcd0976097db38b73b03329df2be49",
+    "registry.py": "ec4afc8bde29f555e321f339e02e92f1e831c5c216d59a45dfe0befcbc9d1276",
+    "rl_cfg.py": "98f5baf296bd344c92c5930734bfca9927f8c2498c2c4f3173d5304b4a0643f8",
+    "task_sources/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "has_mujoco_scene": true,
+  "ownership": {
+    "CYBERWAVE.md": "cyberwave",
+    "README.md": "user",
+    "__init__.py": "cyberwave",
+    "actions.py": "cyberwave",
+    "custom/__init__.py": "user",
+    "custom/actions/__init__.py": "user",
+    "custom/actions/accumulated_delta.py": "user",
+    "custom/common/__init__.py": "user",
+    "custom/common/blade.py": "user",
+    "custom/common/constants.py": "user",
+    "custom/common/scene_fix.py": "user",
+    "custom/metrics/__init__.py": "user",
+    "custom/metrics/balance.py": "user",
+    "custom/observations/__init__.py": "user",
+    "custom/observations/balance.py": "user",
+    "cyberwave_export.json": "cyberwave",
+    "env_cfg.py": "user",
+    "models/assets/base_motor_holder_so101_v1.stl": "cyberwave",
+    "models/assets/base_so101_v2.stl": "cyberwave",
+    "models/assets/motor_holder_so101_base_v1.stl": "cyberwave",
+    "models/assets/motor_holder_so101_wrist_v1.stl": "cyberwave",
+    "models/assets/moving_jaw_so101_v1.stl": "cyberwave",
+    "models/assets/paddle_Material_004.obj": "cyberwave",
+    "models/assets/paddle_Material_005.obj": "cyberwave",
+    "models/assets/paddle_Material_006.obj": "cyberwave",
+    "models/assets/rotation_pitch_so101_v1.stl": "cyberwave",
+    "models/assets/sts3215_03a_no_horn_v1.stl": "cyberwave",
+    "models/assets/sts3215_03a_v1.stl": "cyberwave",
+    "models/assets/under_arm_so101_v1.stl": "cyberwave",
+    "models/assets/upper_arm_so101_v1.stl": "cyberwave",
+    "models/assets/waveshare_mounting_plate_so101_v2.stl": "cyberwave",
+    "models/assets/wrist_camera_mount_so101_v1.stl": "cyberwave",
+    "models/assets/wrist_camera_so101_v1.stl": "cyberwave",
+    "models/assets/wrist_roll_follower_so101_v1.stl": "cyberwave",
+    "models/assets/wrist_roll_pitch_so101_v2.stl": "cyberwave",
+    "models/ball.xml": "cyberwave",
+    "models/mujoco_scene.xml": "cyberwave",
+    "models/robot.xml": "cyberwave",
+    "observations.py": "cyberwave",
+    "params.py": "cyberwave",
+    "registry.py": "cyberwave",
+    "rl_cfg.py": "cyberwave",
+    "scene_bindings.py": "cyberwave",
+    "scene_cfg.py": "cyberwave",
+    "task_export/__init__.py": "cyberwave",
+    "task_export/action_indices.py": "cyberwave",
+    "task_export/action_specs.py": "cyberwave",
+    "task_export/command_specs.py": "cyberwave",
+    "task_export/observation_specs.py": "cyberwave",
+    "task_export/rl_config_specs.py": "cyberwave",
+    "task_export/scene_contacts.py": "cyberwave",
+    "task_export/scene_ground.py": "cyberwave",
+    "task_export/scene_options.py": "cyberwave",
+    "task_export/standard_resolvers.py": "cyberwave",
+    "task_export/task_params.py": "cyberwave",
+    "task_export/term_linker.py": "cyberwave",
+    "task_sources/__init__.py": "cyberwave",
+    "task_sources/observations.py": "user",
+    "task_sources/resets.py": "user",
+    "task_sources/rewards.py": "user",
+    "task_sources/terminations.py": "user",
+    "training.py": "user",
+    "training_options.json": "user"
+  },
+  "per_entity_model_paths": [
+    "models/robot.xml",
+    "models/ball.xml"
+  ],
+  "registry_path": "registry.py",
+  "reserved_sha256": {
+    "CYBERWAVE.md": "d171ca1db3f860ffafd28bef832df177260789f27e01b7258abc3993b70920ee",
+    "actions.py": "c96d4ac0b9058f35f3eddbe6dd55dfa7e17a8c64133e91a332ce22df1fd40d0f",
+    "observations.py": "1eda365e7f13f1c7ab38b7ffa1ddfa41b8a94a1d611e16fb8d872d821e432b90",
+    "params.py": "2ee45f7513e3918fa2cad78c2c7f2c5b9d38b5d78331b270c6db06caabc9eeb3",
+    "scene_bindings.py": "6190919bc1731ef1c09e264a6c065dc10a8c350bbaa2f29175535c5f47dd934e"
+  },
+  "rl_cfg_factory": "make_rl_cfg",
+  "rl_cfg_path": "rl_cfg.py",
+  "runtime": {
+    "accelerator": "cpu",
+    "policy_interface": {},
+    "target": "cyberwave-rl",
+    "versions": {
+      "runtime_bundle": "latest"
+    }
+  },
+  "scene_cfg_path": "scene_cfg.py",
+  "scene_entities": [
+    {
+      "base_type": "fixed",
+      "entity_cfg": {
+        "kind": "class",
+        "module": "mjlab.entity",
+        "symbol": "EntityCfg"
+      },
+      "entity_kind": "articulation",
+      "environment_object_external_id": null,
+      "include_actuators": true,
+      "include_contacts": false,
+      "name": "robot",
+      "sort_order": 0,
+      "twin_name": "Table Tennis paddle with SO101",
+      "twin_uuid": "a0f9c958-5f56-4ed9-ac75-a2e7d0bd2636",
+      "zero_root_pose": true
+    },
+    {
+      "base_type": "free",
+      "entity_cfg": {
+        "kind": "class",
+        "module": "mjlab.entity",
+        "symbol": "EntityCfg"
+      },
+      "entity_kind": "rigid_object",
+      "environment_object_external_id": null,
+      "include_actuators": false,
+      "include_contacts": false,
+      "name": "ball",
+      "sort_order": 1,
+      "twin_name": "Table Tennis ball",
+      "twin_uuid": "e181ac5b-8475-4c7b-9789-918da1b56431",
+      "zero_root_pose": false
+    }
+  ],
+  "schema_version": 2,
+  "source_updated_at": "2026-12-26T18:38:01+00:00",
+  "task_id": "cw_prince_patels_workspace_so101_paddle_ball_balance",
+  "task_name": "SO101 Paddle Ball Balance",
+  "task_params": {},
+  "task_slug": "prince-patels-workspace/rl-tasks/so101-paddle-ball-balance",
+  "task_uuid": "361e489e-d538-467b-9382-e6a60bf7041c"
+}
