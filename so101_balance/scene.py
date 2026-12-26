@@ -79,6 +79,8 @@ def build_spec(xml_path: Path | str = SCENE_XML, light: bool = False) -> mujoco.
             spec.delete(mat)
     else:
         # 3. The export has no lights; add some so offscreen renders are legible.
+        spec.visual.global_.offwidth = 1280
+        spec.visual.global_.offheight = 720
         spec.visual.headlight.ambient = [0.45, 0.45, 0.45]
         spec.visual.headlight.diffuse = [0.6, 0.6, 0.6]
         spec.worldbody.add_light(pos=[0.3, -0.2, 1.5], dir=[-0.2, 0.0, -1.0], diffuse=[0.7, 0.7, 0.7])
