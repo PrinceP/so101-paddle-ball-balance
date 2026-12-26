@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# training outputs
+runs/
+logs/
+checkpoints/
+*.pt
+*.mp4
+
+# duplicate of export/scene/unz, and a file holding a signed storage URL
+export/scene/scene.zip
+export/api/env.json

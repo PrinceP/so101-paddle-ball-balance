@@ -1,0 +1,1 @@
+{"detail": "env entrypoint 'env_cfg.py' is missing \u2014 upload it or change env_cfg_path; rl entrypoint 'rl_cfg.py' is missing \u2014 upload it, or save an RL Config spec with a training algorithm via the editor so it can be generated automatically"}
