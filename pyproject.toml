@@ -1,0 +1,31 @@
+[project]
+name = "so101-paddle-ball-balance"
+version = "0.1.0"
+description = "SO101 paddle ball balancing with PPO in MuJoCo, built on a Cyberwave environment export"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mujoco>=3.2",
+    "gymnasium>=1.0",
+    "numpy",
+    "torch",
+    "skrl>=1.4",
+    "tensorboard",
+    "imageio[ffmpeg]",
+    "cyberwave",
+    "python-dotenv",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.setuptools.packages.find]
+include = ["so101_balance*"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

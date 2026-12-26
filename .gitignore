@@ -17,3 +17,4 @@ checkpoints/
 # duplicate of export/scene/unz, and a file holding a signed storage URL
 export/scene/scene.zip
 export/api/env.json
+*.egg-info/
