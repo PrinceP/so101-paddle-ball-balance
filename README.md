@@ -6,11 +6,19 @@ policy is trained locally with PPO ([skrl](https://skrl.readthedocs.io)) on para
 
 Built for the Cyberwave hackathon (Simulation Track).
 
-![The locally trained policy balancing the ball in the Cyberwave cloud simulation](docs/screenshots/cyberwave_sim_balance.gif)
+![The locally trained policy balancing the ball in the Cyberwave cloud simulation](docs/gifs/cyberwave_sim_balance.gif)
 
 *The Cyberwave environment page in Simulate mode (3x speed). The arm twin is driven through the Cyberwave SDK by the locally trained policy.*
 
-Videos: [balancing in the Cyberwave simulation](media/cyberwave_sim_balance.mp4) (58 s, real time), [local demo](media/demo.mp4), [training progression](media/training_progress.mp4).
+**Submission video: [`media/submission.mp4`](media/submission.mp4)** (2 min 8 s: the scene, the simulation with no controller, training, the local demo, the policy in the Cyberwave simulation).
+
+| Video | Preview |
+|---|---|
+| [Policy in the Cyberwave simulation](media/cyberwave_sim_balance.mp4), 58 s, real time | GIF above |
+| [Cyberwave simulation with no controller](media/cyberwave_sim_no_controller.mp4), 7 s | [GIF](docs/gifs/cyberwave_sim_no_controller.gif) |
+| [Training progression](media/training_progress.mp4), 11 s | [GIF](docs/gifs/training_progress.gif) |
+| [Local demo](media/demo.mp4), 30 s | [GIF](docs/gifs/demo.gif) |
+| [Submission video](media/submission.mp4) | [GIF](docs/gifs/submission.gif) (6x speed) |
 
 ## End to end
 
@@ -28,12 +36,12 @@ under its own weight. The servo model of the public SO-101 MJCF is applied in me
 Six stages of training play the same episode; the curve is the success rate on held-out episodes
 ([video](media/training_progress.mp4)):
 
-![Training progression](docs/screenshots/training_progress.png)
+![Training progression](docs/gifs/training_progress.gif)
 
 **4. The trained policy balances the ball** for the whole 10 s episode while the ball is shoved every 2.5 s
 ([demo video](media/demo.mp4)):
 
-![Trained policy](docs/screenshots/demo_policy.png)
+![Trained policy](docs/gifs/demo.gif)
 
 **5. The task goes back to Cyberwave.** `scripts/push_to_cyberwave.py` uploads the task code in `cyberwave_task/` to the RL task
 "SO101 Paddle Ball Balance". State of the task on the platform, read from the API:
@@ -56,7 +64,12 @@ model that the task's `rl_cfg.py` declares, loads `ppo_v1_rlmodule` with strict 
 simulation of the environment and drives the arm twin through the SDK with a locally trained policy (`weights/ppo_v6_quiet`).
 Recorded from the environment page in Simulate mode ([video](media/cyberwave_sim_balance.mp4)):
 
-![Policy balancing in the Cyberwave simulation](docs/screenshots/cyberwave_sim_balance.png)
+Without a controller the arm holds its pose but the ball rolls off within a few seconds (left, the camera is being zoomed
+during the clip). With the policy it stays on (right, 3x speed):
+
+| No controller | Policy through the SDK |
+|---|---|
+| ![No controller](docs/gifs/cyberwave_sim_no_controller.gif) | ![Policy](docs/gifs/cyberwave_sim_balance.gif) |
 
 | Run | Result |
 |---|---|
@@ -153,6 +166,7 @@ uv venv .venv-mjlab --python 3.12 && uv pip install --python .venv-mjlab/bin/pyt
 | `scripts/test_cyberwave_task.py` | Runs the Cyberwave task export locally under mjlab with a checkpoint |
 | `scripts/mirror_to_cyberwave.py` | Replays the policy and mirrors the arm onto the Cyberwave twin (playground mode) |
 | `scripts/drive_cyberwave_sim.py` | Balances the ball in the Cyberwave cloud simulation with a local policy, through the SDK (`--fake` for a local rehearsal) |
+| `scripts/make_submission_video.py` | Cuts `media/submission.mp4` and the GIFs in `docs/gifs/` from the clips in `media/` |
 | `scripts/record_cyberwave_run.sh` | Records the Cyberwave page's 3D viewport (X11) while `drive_cyberwave_sim.py` runs |
 | `weights/ppo_v6_quiet/` | Policy for the upright start pose with a quiet arm, used in the Cyberwave simulation (`ppo_v4_upright`, `ppo_v5_smooth`: earlier attempts) |
 | `assets_backup/` | The two Cyberwave assets as downloaded, and the servo-gain change made to the arm twin and asset |
