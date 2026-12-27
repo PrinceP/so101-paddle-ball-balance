@@ -263,3 +263,8 @@ publicly documented, so the adapter accepts the likely variants.
   [zecice/so101-pingpong-balance](https://github.com/zecice/so101-pingpong-balance) (MIT).
 - SO-101 model and servo parameters: [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100) (Apache-2.0).
 - Scene and assets exported from Cyberwave.
+
+## License
+
+The code, weights and media of this project are released under the [MIT License](LICENSE). The SO-101 model and servo
+parameters come from TheRobotStudio/SO-ARM100 and stay under Apache-2.0.
