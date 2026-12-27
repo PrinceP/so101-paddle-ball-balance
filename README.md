@@ -4,7 +4,13 @@ An SO-101 arm holding a table-tennis paddle learns to keep a ping-pong ball on i
 The scene is a [Cyberwave](https://cyberwave.com) environment exported to MuJoCo; the
 policy is trained locally with PPO ([skrl](https://skrl.readthedocs.io)) on parallel CPU sims.
 
-Built for the Cyberwave hackathon (Simulation Track). Demo video: [`media/demo.mp4`](media/demo.mp4). Training progression: [`media/training_progress.mp4`](media/training_progress.mp4).
+Built for the Cyberwave hackathon (Simulation Track).
+
+![The locally trained policy balancing the ball in the Cyberwave cloud simulation](docs/screenshots/cyberwave_sim_balance.gif)
+
+*The Cyberwave environment page in Simulate mode (3x speed). The arm twin is driven through the Cyberwave SDK by the locally trained policy.*
+
+Videos: [balancing in the Cyberwave simulation](media/cyberwave_sim_balance.mp4) (58 s, real time), [local demo](media/demo.mp4), [training progression](media/training_progress.mp4).
 
 ## End to end
 
@@ -16,7 +22,7 @@ with a table-tennis paddle, and the ball. This image is rendered by Cyberwave's 
 
 **2. The scene is exported to MuJoCo and fixed.** The exported arm has position actuators without gains, so it collapses
 under its own weight. The servo model of the public SO-101 MJCF is applied in memory at load time
-(see [Fixes](#fixes-applied-to-the-exported-scene-in-memory-at-load-time)). The Cyberwave twin itself is not edited.
+(see [Fixes](#fixes-applied-to-the-exported-scene-in-memory-at-load-time)). The same servo gains were later written to the Cyberwave arm twin and asset, so the arm also holds itself up in Cyberwave's own simulation (before and after are in `assets_backup/`).
 
 **3. The policy is trained locally.** PPO on 72 parallel CPU MuJoCo environments, 15M steps in about 25 minutes.
 Six stages of training play the same episode; the curve is the success rate on held-out episodes
@@ -46,7 +52,40 @@ Six stages of training play the same episode; the curve is the success rate on h
 for the full 10 s in every environment (`scripts/test_cyberwave_task.py`). `scripts/check_checkpoint_fits_task.py` builds the
 model that the task's `rl_cfg.py` declares, loads `ppo_v1_rlmodule` with strict key matching, and gets the same action means as `ppo_v1`.
 
-Not done: the policy has not been run by a hosted Cyberwave controller or in a Cyberwave cloud simulation.
+**7. The policy balances the ball in the Cyberwave cloud simulation.** `scripts/drive_cyberwave_sim.py` starts a Cyberwave MuJoCo
+simulation of the environment and drives the arm twin through the SDK with a locally trained policy (`weights/ppo_v6_quiet`).
+Recorded from the environment page in Simulate mode ([video](media/cyberwave_sim_balance.mp4)):
+
+![Policy balancing in the Cyberwave simulation](docs/screenshots/cyberwave_sim_balance.png)
+
+| Run | Result |
+|---|---|
+| 1 (60 s requested) | Ball on the paddle for the full 60 s; mean distance from its start point 3.5 cm, largest 9.7 cm |
+| 2 (90 s requested) | Ball on the paddle for 60.9 s, then it rolled off |
+
+The link between this PC and the simulation is slow and uneven, so the policy cannot simply react to the stream:
+
+- A joint command takes 0.2 to 0.55 s to act (it differs between simulation instances), and the state stream comes back
+  about 0.5 s old, with the ball position only 13 to 20 times a second.
+- Commands arrive in bursts: the simulated arm can hold still for 0.15 s and then jump.
+- The simulation always starts with the arm upright (all joints zero) and the ball on the paddle.
+
+What makes it work:
+
+- **A local copy of the scene runs ahead of Cyberwave** by the command delay. The policy acts on the copy, and the same joint
+  targets go to the Cyberwave arm. Each joint and ball measurement from Cyberwave is compared with the copy's state at that
+  measurement's timestamp, and the copy is corrected by rewinding to that time and replaying. The ball that is balanced is
+  the one in Cyberwave's physics.
+- **The command delay is measured during the run** from the time shift between the arm's measured motion and the copy's.
+- **The policy is trained for the upright start pose and to keep the arm quiet** (`--home zero`, a quarter of the joint speed,
+  a penalty on arm speed). Earlier, faster-moving policies dropped the ball within 2 to 7 s, because every command burst
+  became a large paddle-tilt error.
+
+`ppo_v6_quiet` scores 100% on 100 held-out local episodes. `scripts/drive_cyberwave_sim.py --fake` rehearses the whole loop
+against a local stand-in for the link (no cloud, no credits).
+
+Not done: the policy has not been run by a hosted Cyberwave controller. Hosted inference and platform evaluation requests stay
+pending on this workspace; the Cyberwave team has been told.
 
 ## Results
 
@@ -113,6 +152,10 @@ uv venv .venv-mjlab --python 3.12 && uv pip install --python .venv-mjlab/bin/pyt
 | `scripts/push_to_cyberwave.py` | Uploads `cyberwave_task/`, the specs and a checkpoint to the Cyberwave RL task |
 | `scripts/test_cyberwave_task.py` | Runs the Cyberwave task export locally under mjlab with a checkpoint |
 | `scripts/mirror_to_cyberwave.py` | Replays the policy and mirrors the arm onto the Cyberwave twin (playground mode) |
+| `scripts/drive_cyberwave_sim.py` | Balances the ball in the Cyberwave cloud simulation with a local policy, through the SDK (`--fake` for a local rehearsal) |
+| `scripts/record_cyberwave_run.sh` | Records the Cyberwave page's 3D viewport (X11) while `drive_cyberwave_sim.py` runs |
+| `weights/ppo_v6_quiet/` | Policy for the upright start pose with a quiet arm, used in the Cyberwave simulation (`ppo_v4_upright`, `ppo_v5_smooth`: earlier attempts) |
+| `assets_backup/` | The two Cyberwave assets as downloaded, and the servo-gain change made to the arm twin and asset |
 | `export/task_export_v2/` | The Cyberwave RL task export after the push |
 | `SO101_REPAIR_HANDOFF.md` | Notes on the state of the Cyberwave RL task |
 

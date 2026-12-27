@@ -47,6 +47,9 @@ class PaddleBalanceEnv(gym.Env):
         max_latency: int = 0,        # control latency: min_latency..max_latency extra steps (needs domain_rand)
         min_latency: int = 0,
         start_joint_noise: float = 0.03,  # rad, uniform per joint at reset
+        action_scale: float = ACTION_SCALE,  # rad per control step at |a| = 1
+        action_rate_penalty: float = 0.01,   # weight on the squared change of the action
+        action_penalty: float = 0.0,         # weight on the squared action (joint speed): keeps the arm quiet
         home: str = "bent",          # "bent": trained home pose; "zero": the Cyberwave environment's upright start pose
         act_hist: int = 1,           # past actions in the observation
         ball_start_radius: float = 0.02,
@@ -72,6 +75,8 @@ class PaddleBalanceEnv(gym.Env):
         m = self.model
 
         self.frame_skip = int(round(1.0 / (CONTROL_HZ * m.opt.timestep)))
+        self.action_scale, self.action_rate_penalty = float(action_scale), float(action_rate_penalty)
+        self.action_penalty = float(action_penalty)
         self.max_steps = int(EPISODE_SECONDS * CONTROL_HZ)
         self.push_every = int(push_interval_s * CONTROL_HZ) if push_interval_s > 0 else 0
 
@@ -190,7 +195,7 @@ class PaddleBalanceEnv(gym.Env):
         d = self.data
         self._delay_buf.append(a)
         applied = self._delay_buf.pop(0)
-        self._q_target = np.clip(self._q_target + applied * ACTION_SCALE, self._q_lo, self._q_hi)
+        self._q_target = np.clip(self._q_target + applied * self.action_scale, self._q_lo, self._q_hi)
         d.ctrl[:5] = self._q_target
         d.ctrl[5] = self._jaw_home
 
@@ -206,7 +211,7 @@ class PaddleBalanceEnv(gym.Env):
         u, w, h, _, _, speed = self.ball_in_blade()
         dist = float(np.hypot(u, w))
         # Reward on the true ball state: near the centre, slow ball, smooth actions, arm near home.
-        reward = (1.0 - min(dist / self.blade_radius, 1.0)) - 0.05 * speed - 0.01 * float(np.sum((a - self._prev_action) ** 2))
+        reward = (1.0 - min(dist / self.blade_radius, 1.0)) - 0.05 * speed - self.action_rate_penalty * float(np.sum((a - self._prev_action) ** 2)) - self.action_penalty * float(np.sum(a**2))
         if self.home_penalty:
             reward -= self.home_penalty * float(np.sum(((d.qpos[self._q_adr] - self.home_q) / 0.349) ** 2))
         self._prev_action = a

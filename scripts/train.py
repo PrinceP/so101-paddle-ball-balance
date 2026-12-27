@@ -68,6 +68,9 @@ def main():
     p.add_argument("--max-latency", type=int, default=0)
     p.add_argument("--min-latency", type=int, default=0)
     p.add_argument("--start-joint-noise", type=float, default=0.03)
+    p.add_argument("--action-scale", type=float, default=0.025, help="rad per control step at full action")
+    p.add_argument("--action-rate-penalty", type=float, default=0.01)
+    p.add_argument("--action-penalty", type=float, default=0.0, help="weight on the squared action, for a quiet arm")
     p.add_argument("--home", default="bent", choices=["bent", "zero"])
     p.add_argument("--act-hist", type=int, default=1)
     p.add_argument("--push-interval", type=float, default=2.5, help="seconds between ball shoves, 0 = none")
@@ -78,7 +81,7 @@ def main():
     torch.manual_seed(a.seed)
     torch.set_num_threads(a.torch_threads)
     env_kwargs = dict(
-        domain_rand=not a.no_domain_rand, servo_rand=a.servo_rand, max_latency=a.max_latency, min_latency=a.min_latency, home=a.home, start_joint_noise=a.start_joint_noise, act_hist=a.act_hist,
+        domain_rand=not a.no_domain_rand, servo_rand=a.servo_rand, max_latency=a.max_latency, min_latency=a.min_latency, home=a.home, start_joint_noise=a.start_joint_noise, action_scale=a.action_scale, action_rate_penalty=a.action_rate_penalty, action_penalty=a.action_penalty, act_hist=a.act_hist,
         push_interval_s=a.push_interval, push_speed=a.push_speed, home_penalty=a.home_penalty,
     )
     run_dir = RUNS / a.name

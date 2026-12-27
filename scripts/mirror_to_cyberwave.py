@@ -37,6 +37,8 @@ def main():
     p.add_argument("--rate", type=float, default=10.0, help="twin updates per second")
     p.add_argument("--ball", action="store_true", help="also publish the ball twin's pose")
     p.add_argument("--restore-zero", action="store_true", help="send the twin back to the all-zero pose at the end")
+    p.add_argument("--mode", default="playground", choices=["playground", "live"],
+                   help="playground: free kinematic runtime; live: publish as teleoperation data (shown by the dashboard's Live view). Never starts a simulation.")
     p.add_argument("--dry-run", action="store_true", help="run the sim and print what would be sent")
     a = p.parse_args()
 
@@ -53,7 +55,7 @@ def main():
         from cw import clients
 
         cw, _ = clients()
-        cw.affect("playground", environment_id=ENVIRONMENT_UUID)
+        cw.affect(a.mode, environment_id=ENVIRONMENT_UUID)
         arm = cw.twin(twin_id=ARM_TWIN_UUID)
         ball = cw.twin(twin_id=BALL_TWIN_UUID) if a.ball else None
 
