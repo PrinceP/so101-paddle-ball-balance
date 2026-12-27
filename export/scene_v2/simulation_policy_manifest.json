@@ -1,0 +1,90 @@
+{
+  "environment_uuid": "2aa2bbab-04e8-4582-9b04-57572b289f60",
+  "generated_at": "2026-12-27T03:31:17.177454+00:00",
+  "policies": [
+    {
+      "adapter": null,
+      "artifact_backed": false,
+      "artifact_manifest": null,
+      "artifact_readiness": "not_required",
+      "artifact_status": null,
+      "asset_registry_id": "prince-patels-workspace/table-tennis-paddle-with-so101",
+      "asset_uuid": "c7236eee-4074-4e9d-8f0d-579c83dac923",
+      "controller_policy_catalog_key": null,
+      "controller_policy_slug": null,
+      "controller_policy_uuid": null,
+      "controller_ref": null,
+      "enabled": false,
+      "execution_contract": null,
+      "execution_quality": "runtime_adapter",
+      "joint_output_expected": false,
+      "missing_requirements": [
+        "controller_policy",
+        "runtime_target"
+      ],
+      "mlmodel_catalog_key": null,
+      "mlmodel_slug": null,
+      "mlmodel_uuid": null,
+      "output_contract": null,
+      "policy_adapter": null,
+      "policy_config": null,
+      "policy_output_contract": null,
+      "policy_ref": null,
+      "readiness": "needs_setup",
+      "reason": null,
+      "requires_policy_file": false,
+      "runtime_kind": "simulation",
+      "simulation_backend": "mujoco",
+      "twin_name": "Table Tennis paddle with SO101",
+      "twin_uuid": "a0f9c958-5f56-4ed9-ac75-a2e7d0bd2636",
+      "warnings": [
+        "missing_default_controller"
+      ]
+    },
+    {
+      "adapter": null,
+      "artifact_backed": false,
+      "artifact_manifest": null,
+      "artifact_readiness": "not_required",
+      "artifact_status": null,
+      "asset_registry_id": "prince-patels-workspace/table-tennis-ball",
+      "asset_uuid": "ed3c9912-9a2c-41a9-83cc-5a6c79a9418b",
+      "controller_policy_catalog_key": null,
+      "controller_policy_slug": null,
+      "controller_policy_uuid": null,
+      "controller_ref": null,
+      "enabled": false,
+      "execution_contract": null,
+      "execution_quality": "runtime_adapter",
+      "joint_output_expected": false,
+      "missing_requirements": [
+        "controller_policy",
+        "runtime_target"
+      ],
+      "mlmodel_catalog_key": null,
+      "mlmodel_slug": null,
+      "mlmodel_uuid": null,
+      "output_contract": null,
+      "policy_adapter": null,
+      "policy_config": null,
+      "policy_output_contract": null,
+      "policy_ref": null,
+      "readiness": "needs_setup",
+      "reason": null,
+      "requires_policy_file": false,
+      "runtime_kind": "simulation",
+      "simulation_backend": "mujoco",
+      "twin_name": "Table Tennis ball",
+      "twin_uuid": "e181ac5b-8475-4c7b-9789-918da1b56431",
+      "warnings": [
+        "missing_default_controller"
+      ]
+    }
+  ],
+  "procedural_primitives": [],
+  "runtime_kind": "simulation",
+  "sha256": "a579f6a04984551496eb1398bf4b7b3309f2c23f3d6648d7ae69da039bb005cb",
+  "simulation_backend": "mujoco",
+  "twin_root_anchors": {},
+  "version": "simulation_policy_manifest.v1"
+}

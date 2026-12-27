@@ -1,0 +1,29 @@
+{
+ "asset_uuid": "c7236eee-4074-4e9d-8f0d-579c83dac923",
+ "variants": [
+  {
+   "kind": "base",
+   "label": "Base schema",
+   "persisted": false,
+   "uuid": null,
+   "schema_version": "cw-universal-schema@1",
+   "schema_source": "urdf",
+   "schema_index": {
+    "link_count": 11,
+    "root_links": [
+     "base"
+    ],
+    "joint_count": 10,
+    "joint_types": [
+     "revolute",
+     "fixed"
+    ],
+    "sensor_count": 0,
+    "actuator_count": 0
+   },
+   "schema_hash": "38718cb2bbd435181d3d00756be52d8a97065740b5b5231cd0adca3262dc114e",
+   "created_at": "2026-12-05T09:11:18.706Z",
+   "updated_at": "2026-12-05T09:24:10.300Z"
+  }
+ ]
+}

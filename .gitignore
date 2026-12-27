@@ -21,3 +21,4 @@ export/api/env.json
 !media/*.mp4
 !weights/**/*.pt
 .venv-mjlab/
+export/scene_v2/assets/

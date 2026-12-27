@@ -1,0 +1,304 @@
+[
+ {
+  "name": "_6",
+  "type": "revolute",
+  "parent_link": "gripper",
+  "child_link": "jaw",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": {
+   "lower": -0.174533,
+   "upper": 1.74533,
+   "effort": 10.0,
+   "jerkmax": null,
+   "velocity": 10.0,
+   "acceleration": null
+  },
+  "origin": {
+   "xyz": [
+    0.0202,
+    0.0188,
+    -0.0234
+   ],
+   "rpy": [
+    1.5708,
+    -5.141079999999885e-17,
+    -1.3766765505351941e-14
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ },
+ {
+  "name": "_5",
+  "type": "revolute",
+  "parent_link": "wrist",
+  "child_link": "gripper",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": {
+   "lower": -2.79253,
+   "upper": 2.79253,
+   "effort": 10.0,
+   "jerkmax": null,
+   "velocity": 10.0,
+   "acceleration": null
+  },
+  "origin": {
+   "xyz": [
+    0.0,
+    -0.0611,
+    0.0181
+   ],
+   "rpy": [
+    1.5708000000000002,
+    -9.380829999999998e-08,
+    3.14159
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ },
+ {
+  "name": "_4",
+  "type": "revolute",
+  "parent_link": "lower_arm",
+  "child_link": "wrist",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": {
+   "lower": -1.65806,
+   "upper": 1.65806,
+   "effort": 10.0,
+   "jerkmax": null,
+   "velocity": 10.0,
+   "acceleration": null
+  },
+  "origin": {
+   "xyz": [
+    -0.1349,
+    0.0052,
+    1.65232e-16
+   ],
+   "rpy": [
+    3.1086244689504383e-15,
+    2.86219e-15,
+    -1.5708
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ },
+ {
+  "name": "_3",
+  "type": "revolute",
+  "parent_link": "upper_arm",
+  "child_link": "lower_arm",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": {
+   "lower": -1.74533,
+   "upper": 1.5708,
+   "effort": 10.0,
+   "jerkmax": null,
+   "velocity": 10.0,
+   "acceleration": null
+  },
+  "origin": {
+   "xyz": [
+    -0.11257,
+    -0.028,
+    2.46331e-16
+   ],
+   "rpy": [
+    -1.3322676295501878e-15,
+    5.75928e-16,
+    1.5708
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ },
+ {
+  "name": "_2",
+  "type": "revolute",
+  "parent_link": "shoulder",
+  "child_link": "upper_arm",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": {
+   "lower": -1.74533,
+   "upper": 1.74533,
+   "effort": 10.0,
+   "jerkmax": null,
+   "velocity": 10.0,
+   "acceleration": null
+  },
+  "origin": {
+   "xyz": [
+    -0.0303992,
+    -0.0182778,
+    -0.0542
+   ],
+   "rpy": [
+    1.5707926535906556,
+    -1.570792653589793,
+    3.1415926535889307
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ },
+ {
+  "name": "_1",
+  "type": "revolute",
+  "parent_link": "base",
+  "child_link": "shoulder",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": {
+   "lower": -1.91986,
+   "upper": 1.91986,
+   "effort": 10.0,
+   "jerkmax": null,
+   "velocity": 10.0,
+   "acceleration": null
+  },
+  "origin": {
+   "xyz": [
+    0.0207909,
+    -0.0230745,
+    0.0948817
+   ],
+   "rpy": [
+    -3.14159,
+    6.036841931564024e-16,
+    1.5708000000000002
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ },
+ {
+  "name": "paddle_mount",
+  "type": "fixed",
+  "parent_link": "gripper",
+  "child_link": "paddle",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": null,
+  "origin": {
+   "xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    -1.5707963299999999
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ },
+ {
+  "name": "wrist_camera_mount_joint",
+  "type": "fixed",
+  "parent_link": "gripper",
+  "child_link": "wrist_camera_mount",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": null,
+  "origin": {
+   "xyz": [
+    -0.015,
+    0.024,
+    -0.0315
+   ],
+   "rpy": [
+    -1.5708,
+    -0.0008000000000002239,
+    -1.5708
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ },
+ {
+  "name": "wrist_camera_joint",
+  "type": "fixed",
+  "parent_link": "wrist_camera_mount",
+  "child_link": "wrist_camera",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": null,
+  "origin": {
+   "xyz": [
+    -0.04941,
+    -0.03813,
+    0.0175
+   ],
+   "rpy": [
+    3.141592650019767,
+    -1.5707926499999998,
+    1.1339926499802326
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ },
+ {
+  "name": "wrist_camera_optical_joint",
+  "type": "fixed",
+  "parent_link": "gripper",
+  "child_link": "wrist_camera_optical",
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "limits": null,
+  "origin": {
+   "xyz": [
+    0.0025,
+    0.058,
+    -0.024
+   ],
+   "rpy": [
+    2.70387841,
+    0.0,
+    0.0
+   ]
+  },
+  "mimic": null,
+  "home_position": null
+ }
+]

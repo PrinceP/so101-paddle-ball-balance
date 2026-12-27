@@ -1,0 +1,384 @@
+{
+ "is_edge_device": null,
+ "is_kit": false,
+ "warnings": null,
+ "uuid": "ed3c9912-9a2c-41a9-83cc-5a6c79a9418b",
+ "name": "Table Tennis ball",
+ "description": "Prop",
+ "created_at": "2026-12-05T09:08:20.589Z",
+ "updated_at": "2026-12-05T09:25:07.705959+00:00",
+ "visibility": "org",
+ "origin_environment_uuid": null,
+ "owner_uuid": "305f57b8-0fcc-4196-8c40-43153a47cfbb",
+ "registry_id": "prince-patels-workspace/table-tennis-ball",
+ "registry_id_alias": null,
+ "slug": "prince-patels-workspace/catalog/table-tennis-ball",
+ "glb_file": null,
+ "splat_file": null,
+ "urdf_file": "https://static.cyberwave.com/media/urdf_projects/prince-patels-workspace-table-tennis-ball/pingpong_ball.urdf",
+ "zip_file": "https://static.cyberwave.com/media/urdf_projects/prince-patels-workspace-table-tennis-ball/main.zip",
+ "workspace_uuid": "dbbe6144-55c3-4864-8b93-fb04d9c7c35a",
+ "metadata": {
+  "icon": "",
+  "tags": [],
+  "weight": 0,
+  "license": "",
+  "version": "",
+  "category": "",
+  "material": "",
+  "keyframes": [],
+  "use_cases": [],
+  "video_url": "",
+  "animations": [],
+  "dimensions": {
+   "width": 0,
+   "height": 0,
+   "length": 0
+  },
+  "usage_count": 0,
+  "manufacturer": "",
+  "model_number": "",
+  "download_count": 0,
+  "gtm_asset_type": "Other",
+  "specifications": {},
+  "gtm_asset_types": [
+   "Other"
+  ],
+  "original_format": "",
+  "default_position": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "default_rotation": {
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  "documentation_url": "",
+  "source_repository": "",
+  "compatible_environments": [],
+  "build_attempt_started_at": 1796461706.5711687
+ },
+ "kinematics": {
+  "joints": [],
+  "links": [
+   {
+    "name": "ball",
+    "inertial": {
+     "mass": 0.0027,
+     "inertia": {
+      "ixx": 7.2e-07,
+      "iyy": 7.2e-07,
+      "izz": 7.2e-07,
+      "ixy": 0.0,
+      "ixz": 0.0,
+      "iyz": 0.0
+     },
+     "origin_xyz": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "origin_rpy": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  ]
+ },
+ "capabilities": {
+  "has_joints": false,
+  "can_actuate": false,
+  "can_locomote": true,
+  "can_fly": true,
+  "has_legs": false,
+  "has_wheels": false,
+  "locomotion_mode": "aerial",
+  "locomotion_config": {
+   "dof": 0,
+   "max_linear_velocity": 0,
+   "max_angular_velocity": 0
+  },
+  "can_grip": false,
+  "manipulator_count": 0,
+  "payload_capacity_kg": 0,
+  "reach_m": null,
+  "power_source": null,
+  "power_capacity_wh": -1,
+  "navigation_autonomy_level": "fully_autonomous",
+  "navigation_obstacle_avoidance": false,
+  "maximum_frequency_hz": 30,
+  "minimum_frequency_hz": 0,
+  "sensors": []
+ },
+ "configuration_feedback": [
+  {
+   "code": "navigation_frame_defaulted",
+   "severity": "info",
+   "scope": "asset",
+   "title": "Cartesian navigation default",
+   "message": "No navigation frame is declared. Existing waypoint and area workflows continue to use the Cartesian environment frame.",
+   "path": "/extensions/cyberwave/capabilities/navigation/coordinate_frames",
+   "fallback": "cartesian",
+   "resolution": "edit",
+   "missing": [
+    "/extensions/cyberwave/capabilities/navigation/coordinate_frames"
+   ]
+  },
+  {
+   "code": "area_obstacle_avoidance_not_declared",
+   "severity": "warning",
+   "scope": "asset",
+   "title": "Live area navigation needs obstacle avoidance",
+   "message": "Preview and simulation remain available, but live area dispatch stays disabled until obstacle avoidance is declared.",
+   "path": "/extensions/cyberwave/capabilities/navigation/obstacle_avoidance",
+   "fallback": null,
+   "resolution": "attest",
+   "missing": [
+    "/extensions/cyberwave/capabilities/navigation/obstacle_avoidance"
+   ]
+  },
+  {
+   "code": "aerial_max_altitude_missing",
+   "severity": "warning",
+   "scope": "asset",
+   "title": "Flight altitude limit is missing",
+   "message": "Aerial previews remain available, but live paths require a positive maximum altitude declared by the asset.",
+   "path": "/extensions/cyberwave/capabilities/locomotion/max_altitude",
+   "fallback": null,
+   "resolution": "edit",
+   "missing": [
+    "/extensions/cyberwave/capabilities/locomotion/max_altitude"
+   ]
+  }
+ ],
+ "thumbnail": "https://storage.googleapis.com/cw-attachments-private-cyberwave-os-production/media/attachments/ed3c9912-9a2c-41a9-83cc-5a6c79a9418b_thumbnail.png",
+ "has_universal_schema": true,
+ "build_status": "built",
+ "universal_schema_source": "urdf",
+ "universal_schema": {
+  "links": [
+   {
+    "mass": 0.0027,
+    "name": "ball",
+    "inertia": {
+     "ixx": 7.2e-07,
+     "ixy": 0.0,
+     "ixz": 0.0,
+     "iyy": 7.2e-07,
+     "iyz": 0.0,
+     "izz": 7.2e-07
+    },
+    "visuals": [
+     {
+      "name": null,
+      "pose": {
+       "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       }
+      },
+      "geometry": {
+       "size": null,
+       "type": "sphere",
+       "scale": null,
+       "length": null,
+       "radius": 0.02,
+       "filename": null,
+       "extensions": {}
+      },
+      "material": {
+       "name": "ball_orange",
+       "color": [
+        1.0,
+        0.5,
+        0.1,
+        1.0
+       ],
+       "texture": null,
+       "emissive": null,
+       "specular": null,
+       "nonvisual": null,
+       "shininess": null,
+       "extensions": {}
+      },
+      "extensions": {}
+     }
+    ],
+    "semantics": null,
+    "collisions": [
+     {
+      "name": "ball_geom",
+      "pose": {
+       "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       },
+       "orientation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+       }
+      },
+      "group": "default",
+      "damping": null,
+      "geometry": {
+       "size": null,
+       "type": "sphere",
+       "scale": null,
+       "length": null,
+       "radius": 0.02,
+       "filename": null,
+       "extensions": {}
+      },
+      "mu_static": null,
+      "stiffness": null,
+      "extensions": {},
+      "mu_dynamic": null,
+      "restitution": null
+     }
+    ],
+    "extensions": {},
+    "center_of_mass": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    },
+    "inertial_orientation": {
+     "w": 1.0,
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  ],
+  "scene": null,
+  "joints": [],
+  "physics": null,
+  "sensors": [],
+  "contacts": [],
+  "metadata": {
+   "name": "pingpong_ball",
+   "units": "SI",
+   "author": null,
+   "license": null,
+   "version": "1.0",
+   "semantics": null,
+   "extensions": {},
+   "description": "Converted from URDF: pingpong_ball.urdf",
+   "creation_date": null,
+   "source_format": "urdf"
+  },
+  "actuators": [],
+  "materials": [
+   {
+    "name": "ball_orange",
+    "color": [
+     1.0,
+     0.5,
+     0.1,
+     1.0
+    ],
+    "texture": null,
+    "emissive": null,
+    "specular": null,
+    "nonvisual": null,
+    "shininess": null,
+    "extensions": {}
+   }
+  ],
+  "extensions": {
+   "cyberwave": {
+    "schema_hash": "1b96ba3e24a8a331ede84cd7c648e9255a474cd458a83efc7175aaeae83dbb1f",
+    "capabilities": {
+     "power": {
+      "source": null,
+      "capacity_wh": -1
+     },
+     "locomotion": {
+      "dof": 0,
+      "mode": "aerial",
+      "can_fly": true,
+      "has_legs": false,
+      "has_wheels": false,
+      "max_linear_velocity": 0,
+      "max_angular_velocity": 0
+     },
+     "navigation": {
+      "autonomy_level": "fully_autonomous",
+      "obstacle_avoidance": false
+     },
+     "structural": {
+      "has_joints": false,
+      "can_actuate": false
+     },
+     "performance": {
+      "max_control_frequency_hz": 30,
+      "min_control_frequency_hz": 0
+     },
+     "manipulation": {
+      "can_grip": false,
+      "max_payload_kg": 0,
+      "manipulator_count": 0
+     }
+    }
+   },
+   "parse_context": {
+    "errors": [],
+    "warnings": [
+     "Orphaned links detected: {'ball'}"
+    ],
+    "materials": {
+     "ball_orange": {
+      "name": "ball_orange",
+      "color": [
+       1.0,
+       0.5,
+       0.1,
+       1.0
+      ],
+      "texture": null,
+      "emissive": null,
+      "specular": null,
+      "nonvisual": null,
+      "shininess": null,
+      "extensions": {}
+     }
+    }
+   }
+  },
+  "collision_config": {
+   "pairs": [],
+   "groups": {
+    "default": {
+     "name": "default",
+     "contype": 1,
+     "conaffinity": 1
+    }
+   },
+   "excludes": [],
+   "extensions": {}
+  }
+ },
+ "is_usd_sourced": false,
+ "fixed_base": false,
+ "supported_simulation_backends": [
+  "playground"
+ ],
+ "purchase_price": null,
+ "monthly_price": null,
+ "is_purchasable": true,
+ "is_rentable": true
+}

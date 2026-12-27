@@ -1,0 +1,213 @@
+{
+ "links": [
+  {
+   "mass": 0.0027,
+   "name": "ball",
+   "inertia": {
+    "ixx": 7.2e-07,
+    "ixy": 0.0,
+    "ixz": 0.0,
+    "iyy": 7.2e-07,
+    "iyz": 0.0,
+    "izz": 7.2e-07
+   },
+   "visuals": [
+    {
+     "name": null,
+     "pose": {
+      "position": {
+       "x": 0.0,
+       "y": 0.0,
+       "z": 0.0
+      },
+      "orientation": {
+       "w": 1.0,
+       "x": 0.0,
+       "y": 0.0,
+       "z": 0.0
+      }
+     },
+     "geometry": {
+      "size": null,
+      "type": "sphere",
+      "scale": null,
+      "length": null,
+      "radius": 0.02,
+      "filename": null,
+      "extensions": {}
+     },
+     "material": {
+      "name": "ball_orange",
+      "color": [
+       1.0,
+       0.5,
+       0.1,
+       1.0
+      ],
+      "texture": null,
+      "emissive": null,
+      "specular": null,
+      "nonvisual": null,
+      "shininess": null,
+      "extensions": {}
+     },
+     "extensions": {}
+    }
+   ],
+   "semantics": null,
+   "collisions": [
+    {
+     "name": "ball_geom",
+     "pose": {
+      "position": {
+       "x": 0.0,
+       "y": 0.0,
+       "z": 0.0
+      },
+      "orientation": {
+       "w": 1.0,
+       "x": 0.0,
+       "y": 0.0,
+       "z": 0.0
+      }
+     },
+     "group": "default",
+     "damping": null,
+     "geometry": {
+      "size": null,
+      "type": "sphere",
+      "scale": null,
+      "length": null,
+      "radius": 0.02,
+      "filename": null,
+      "extensions": {}
+     },
+     "mu_static": null,
+     "stiffness": null,
+     "extensions": {},
+     "mu_dynamic": null,
+     "restitution": null
+    }
+   ],
+   "extensions": {},
+   "center_of_mass": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "inertial_orientation": {
+    "w": 1.0,
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   }
+  }
+ ],
+ "scene": null,
+ "joints": [],
+ "physics": null,
+ "sensors": [],
+ "contacts": [],
+ "metadata": {
+  "name": "pingpong_ball",
+  "units": "SI",
+  "author": null,
+  "license": null,
+  "version": "1.0",
+  "semantics": null,
+  "extensions": {},
+  "description": "Converted from URDF: pingpong_ball.urdf",
+  "creation_date": null,
+  "source_format": "urdf"
+ },
+ "actuators": [],
+ "materials": [
+  {
+   "name": "ball_orange",
+   "color": [
+    1.0,
+    0.5,
+    0.1,
+    1.0
+   ],
+   "texture": null,
+   "emissive": null,
+   "specular": null,
+   "nonvisual": null,
+   "shininess": null,
+   "extensions": {}
+  }
+ ],
+ "extensions": {
+  "cyberwave": {
+   "schema_hash": "1b96ba3e24a8a331ede84cd7c648e9255a474cd458a83efc7175aaeae83dbb1f",
+   "capabilities": {
+    "power": {
+     "source": null,
+     "capacity_wh": -1
+    },
+    "locomotion": {
+     "dof": 0,
+     "mode": "aerial",
+     "can_fly": true,
+     "has_legs": false,
+     "has_wheels": false,
+     "max_linear_velocity": 0,
+     "max_angular_velocity": 0
+    },
+    "navigation": {
+     "autonomy_level": "fully_autonomous",
+     "obstacle_avoidance": false
+    },
+    "structural": {
+     "has_joints": false,
+     "can_actuate": false
+    },
+    "performance": {
+     "max_control_frequency_hz": 30,
+     "min_control_frequency_hz": 0
+    },
+    "manipulation": {
+     "can_grip": false,
+     "max_payload_kg": 0,
+     "manipulator_count": 0
+    }
+   }
+  },
+  "parse_context": {
+   "errors": [],
+   "warnings": [
+    "Orphaned links detected: {'ball'}"
+   ],
+   "materials": {
+    "ball_orange": {
+     "name": "ball_orange",
+     "color": [
+      1.0,
+      0.5,
+      0.1,
+      1.0
+     ],
+     "texture": null,
+     "emissive": null,
+     "specular": null,
+     "nonvisual": null,
+     "shininess": null,
+     "extensions": {}
+    }
+   }
+  }
+ },
+ "collision_config": {
+  "pairs": [],
+  "groups": {
+   "default": {
+    "name": "default",
+    "contype": 1,
+    "conaffinity": 1
+   }
+  },
+  "excludes": [],
+  "extensions": {}
+ }
+}
