@@ -10,7 +10,7 @@ Built for the Cyberwave hackathon (Simulation Track).
 
 *The Cyberwave environment page in Simulate mode (3x speed). The arm twin is driven through the Cyberwave SDK by the locally trained policy.*
 
-**Submission video: [`media/submission.mp4`](media/submission.mp4)** (2 min 8 s: the scene, the simulation with no controller, training, the local demo, the policy in the Cyberwave simulation).
+**Demo video: [`media/submission.mp4`](media/submission.mp4)** (2 min 29 s, no audio, explained on screen: the problem, the two Cyberwave assets, the environment, the simulation with no controller, the architecture, training, the slow link, and the policy in the Cyberwave simulation). The on-screen text is also in [`media/submission_narration.md`](media/submission_narration.md).
 
 | Video | Preview |
 |---|---|
@@ -18,7 +18,7 @@ Built for the Cyberwave hackathon (Simulation Track).
 | [Cyberwave simulation with no controller](media/cyberwave_sim_no_controller.mp4), 7 s | [GIF](docs/gifs/cyberwave_sim_no_controller.gif) |
 | [Training progression](media/training_progress.mp4), 11 s | [GIF](docs/gifs/training_progress.gif) |
 | [Local demo](media/demo.mp4), 30 s | [GIF](docs/gifs/demo.gif) |
-| [Submission video](media/submission.mp4) | [GIF](docs/gifs/submission.gif) (6x speed) |
+| [Demo video](media/submission.mp4), 2 min 29 s | [GIF](docs/gifs/submission.gif) (6x speed) |
 
 ## Architecture
 
