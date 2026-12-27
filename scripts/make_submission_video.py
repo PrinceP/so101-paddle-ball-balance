@@ -7,7 +7,8 @@ The video tells the project from the start: the problem, the two Cyberwave asset
 environment, what happens with no controller, the architecture, local training, the slow
 link and how the bridge handles it, and the policy balancing in the Cyberwave simulation.
 Every clip has an explanation in a caption strip below it. 1280x720 at 30 fps, no audio.
-The same text is written to media/submission_narration.md as a voice-over script.
+The same text is written to media/submission_narration.md as a voice-over script and to
+media/submission.srt as timed subtitles (one cue per sentence, paced for reading aloud).
 Needs ffmpeg and the DejaVu fonts.
 """
 from __future__ import annotations
@@ -25,6 +26,12 @@ W, H, FPS = 1280, 720, 30
 STRIP = 132                      # caption strip under every clip
 BG, STRIP_BG = "0x0b1220", "0x111a2e"
 ENC = ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"]
+CPS = 17.0                       # narration pace, characters a second
+
+
+def speech_seconds(lines: list[str]) -> float:
+    """Time needed to read the lines aloud, with a short pause at each end."""
+    return sum(max(1.2, len(x) / CPS) for x in lines) + 0.6
 
 
 def ff(*args: str):
@@ -66,6 +73,32 @@ def side_by_side(out: Path, left: Path, right: Path):
        "-frames:v", "1", str(out))
 
 
+def duration(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True)
+    return float(r.stdout.strip())
+
+
+def srt_time(t: float) -> str:
+    ms = int(round(t * 1000))
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+def write_srt(out: Path, sections: list[tuple[float, list[str]]]):
+    """One cue per line of each section, about 15 characters a second, kept inside the section."""
+    cues, t0 = [], 0.0
+    for seconds, lines in sections:
+        want = [max(1.2, len(x) / CPS) for x in lines]
+        k = min(1.0, (seconds - 0.6) / sum(want))
+        t = t0 + 0.3
+        for line, w in zip(lines, want):
+            cues.append((t, t + w * k - 0.1, line))
+            t += w * k
+        t0 += seconds
+    out.write_text("".join(f"{i}\n{srt_time(a)} --> {srt_time(b)}\n{line}\n\n" for i, (a, b, line) in enumerate(cues, 1)))
+    print(f"{out.relative_to(ROOT)}  {len(cues)} cues")
+
+
 def gif(src: Path, out: Path, start: float, seconds: float, speed: float, width: int = 560, fps: int = 12, colors: int = 96):
     vf = (f"setpts=PTS/{speed},fps={fps},scale={width}:-2:flags=lanczos,split[a][b];"
           f"[a]palettegen=max_colors={colors}[p];[b][p]paletteuse=dither=bayer:bayer_scale=4")
@@ -88,18 +121,30 @@ def make_video():
         tmp = Path(t)
         seq: list[Path] = []
         script: list[str] = []
+        spoken: list[list[str]] = []
 
         def add_card(seconds, title, lines):
             p = tmp / f"p{len(seq):02d}.mp4"
+            seconds = round(max(seconds, speech_seconds([title] + lines)), 1)   # long enough to narrate
             card(p, seconds, title, lines, tmp)
             seq.append(p)
             script.append(f"**{title}** ({seconds:g} s)\n\n" + " ".join(lines))
+            spoken.append([title.rstrip(".") + "."] + lines)
 
         def add_clip(src, heading, lines, **kw):
             p = tmp / f"p{len(seq):02d}.mp4"
+            need = speech_seconds([heading] + lines)
+            if kw.get("still"):
+                kw["still"] = round(max(kw["still"], need), 1)
             clip(p, src, heading, lines, tmp, **kw)
+            short = need - duration(p)
+            if short > 0:                                  # hold the last frame until the narration is done
+                q = tmp / f"p{len(seq):02d}_held.mp4"
+                ff("-i", str(p), "-vf", f"tpad=stop_mode=clone:stop_duration={short:.2f}", *ENC, str(q))
+                p = q
             seq.append(p)
             script.append(f"**{heading}**\n\n" + " ".join(lines))
+            spoken.append([heading.rstrip(".") + "."] + lines)
 
         add_card(5, "SO-101 Paddle Ball Balance", [
             "An SO-101 arm with a table-tennis paddle keeps a ping-pong ball on it.",
@@ -146,7 +191,7 @@ def make_video():
             "Cyberwave's joint and ball measurements keep correcting the local copy."])
         add_clip(MEDIA / "cyberwave_sim_balance.mp4", "Step 8. The policy balances the ball in the Cyberwave cloud simulation", [
             "Cyberwave environment page, Simulate mode, real time. The arm is driven from a local PC through the SDK.",
-            "The ball in Cyberwave's physics stays on the paddle for the full 60 s run."])
+            "The ball stays on the paddle for the full 60 s run. The first 27 s are shown."], seconds=27)
         add_card(8, "Results", [
             "Local MuJoCo: 100% of 100 held-out episodes.",
             "Cyberwave cloud simulation: ball held for 60 s and 61 s in two runs.",
@@ -161,6 +206,7 @@ def make_video():
         d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
                            capture_output=True, text=True).stdout.strip()
         print(f"{out.relative_to(ROOT)}  {float(d):.1f} s  {out.stat().st_size / 1e6:.1f} MB")
+        write_srt(MEDIA / "submission.srt", [(duration(p), lines) for p, lines in zip(seq, spoken)])
         (MEDIA / "submission_narration.md").write_text(
             "# Narration script for `submission.mp4`\n\nThe on-screen text of the video, section by section. "
             "It can be read as a voice-over.\n\n" + "\n\n".join(script) + "\n")

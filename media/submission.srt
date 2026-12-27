@@ -1,0 +1,168 @@
+1
+00:00:00,300 --> 00:00:01,780
+SO-101 Paddle Ball Balance.
+
+2
+00:00:01,880 --> 00:00:05,877
+An SO-101 arm with a table-tennis paddle keeps a ping-pong ball on it.
+
+3
+00:00:05,977 --> 00:00:08,979
+Built on Cyberwave. Trained with PPO in local MuJoCo.
+
+4
+00:00:09,079 --> 00:00:12,140
+Run in the Cyberwave cloud simulation through the SDK.
+
+5
+00:00:12,240 --> 00:00:15,300
+Cyberwave Builders Program, Cohort 3, Simulation Track
+
+6
+00:00:16,000 --> 00:00:17,096
+The problem.
+
+7
+00:00:17,196 --> 00:00:21,671
+A ball on a flat paddle does not stay there. Any small tilt makes it roll off.
+
+8
+00:00:21,771 --> 00:00:25,776
+Keeping it on needs a controller that reacts to the ball all the time.
+
+9
+00:00:25,876 --> 00:00:29,237
+Can a policy trained on a local PC do that for a robot twin
+
+10
+00:00:29,337 --> 00:00:31,700
+that runs in Cyberwave's cloud simulation?
+
+11
+00:00:32,400 --> 00:00:34,465
+Step 1. Two assets made on Cyberwave.
+
+12
+00:00:34,565 --> 00:00:40,082
+Left: an SO-101 arm with a table-tennis paddle fixed in its gripper. Right: a table-tennis ball.
+
+13
+00:00:40,182 --> 00:00:43,300
+Both images are Cyberwave's own previews of the assets.
+
+14
+00:00:44,000 --> 00:00:47,122
+Step 2. A Cyberwave environment with two digital twins.
+
+15
+00:00:47,222 --> 00:00:51,516
+The environment "Ping Pong Balance on SO101" places the ball on the paddle.
+
+16
+00:00:51,616 --> 00:00:55,733
+An RL task, "SO101 Paddle Ball Balance", is defined on this environment.
+
+17
+00:00:56,433 --> 00:00:59,143
+Step 3. Cyberwave simulation with no controller.
+
+18
+00:00:59,243 --> 00:01:02,773
+The arm holds its pose, but the paddle is not perfectly level.
+
+19
+00:01:02,873 --> 00:01:07,867
+The ball rolls off within a few seconds. (The camera is being zoomed during this clip.)
+
+20
+00:01:08,567 --> 00:01:09,667
+Step 4. The plan.
+
+21
+00:01:09,767 --> 00:01:14,902
+Export the scene from Cyberwave, train a policy locally, push the task back to Cyberwave,
+
+22
+00:01:15,002 --> 00:01:19,725
+then drive the arm twin in the Cyberwave cloud simulation with the trained policy.
+
+23
+00:01:22,567 --> 00:01:24,926
+Step 5. Training with PPO in local MuJoCo.
+
+24
+00:01:25,026 --> 00:01:30,547
+The same episode at six stages of training. Early policies drop the ball; later ones keep it on.
+
+25
+00:01:30,647 --> 00:01:33,533
+The curve is the success rate on held-out episodes.
+
+26
+00:01:34,233 --> 00:01:36,663
+Step 6. The trained policy in local MuJoCo.
+
+27
+00:01:36,763 --> 00:01:41,545
+The ball is shoved at 0.10 to 0.20 m/s and the policy brings it back to the centre.
+
+28
+00:01:41,645 --> 00:01:46,486
+Locally the policy sees the ball with no delay. In the cloud simulation it does not.
+
+29
+00:01:48,233 --> 00:01:51,004
+Step 7. The link to the cloud simulation is slow.
+
+30
+00:01:51,104 --> 00:01:55,163
+A joint command takes 0.2 to 0.55 s to act in the Cyberwave simulation.
+
+31
+00:01:55,263 --> 00:01:59,615
+The state that comes back is about 0.5 s old, and commands arrive in bursts.
+
+32
+00:01:59,715 --> 00:02:04,184
+So the policy acts on a local copy of the scene that runs ahead by that delay.
+
+33
+00:02:04,284 --> 00:02:07,874
+The same joint targets go to the Cyberwave arm through the SDK.
+
+34
+00:02:07,974 --> 00:02:12,033
+Cyberwave's joint and ball measurements keep correcting the local copy.
+
+35
+00:02:12,733 --> 00:02:16,810
+Step 8. The policy balances the ball in the Cyberwave cloud simulation.
+
+36
+00:02:16,910 --> 00:02:22,927
+Cyberwave environment page, Simulate mode, real time. The arm is driven from a local PC through the SDK.
+
+37
+00:02:23,027 --> 00:02:27,457
+The ball stays on the paddle for the full 60 s run. The first 27 s are shown.
+
+38
+00:02:39,733 --> 00:02:40,833
+Results.
+
+39
+00:02:40,933 --> 00:02:43,422
+Local MuJoCo: 100% of 100 held-out episodes.
+
+40
+00:02:43,522 --> 00:02:47,422
+Cyberwave cloud simulation: ball held for 60 s and 61 s in two runs.
+
+41
+00:02:47,522 --> 00:02:52,245
+Task code, training adapter and checkpoints are uploaded to the Cyberwave RL task.
+
+42
+00:02:52,345 --> 00:02:55,833
+Code and README: github.com/PrinceP/so101-paddle-ball-balance
+
