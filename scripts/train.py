@@ -66,6 +66,9 @@ def main():
     p.add_argument("--no-domain-rand", action="store_true")
     p.add_argument("--servo-rand", action="store_true")
     p.add_argument("--max-latency", type=int, default=0)
+    p.add_argument("--min-latency", type=int, default=0)
+    p.add_argument("--start-joint-noise", type=float, default=0.03)
+    p.add_argument("--home", default="bent", choices=["bent", "zero"])
     p.add_argument("--act-hist", type=int, default=1)
     p.add_argument("--push-interval", type=float, default=2.5, help="seconds between ball shoves, 0 = none")
     p.add_argument("--push-speed", type=float, default=0.10)
@@ -75,7 +78,7 @@ def main():
     torch.manual_seed(a.seed)
     torch.set_num_threads(a.torch_threads)
     env_kwargs = dict(
-        domain_rand=not a.no_domain_rand, servo_rand=a.servo_rand, max_latency=a.max_latency, act_hist=a.act_hist,
+        domain_rand=not a.no_domain_rand, servo_rand=a.servo_rand, max_latency=a.max_latency, min_latency=a.min_latency, home=a.home, start_joint_noise=a.start_joint_noise, act_hist=a.act_hist,
         push_interval_s=a.push_interval, push_speed=a.push_speed, home_penalty=a.home_penalty,
     )
     run_dir = RUNS / a.name

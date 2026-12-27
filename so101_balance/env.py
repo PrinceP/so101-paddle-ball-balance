@@ -44,7 +44,10 @@ class PaddleBalanceEnv(gym.Env):
         render_mode: str | None = None,
         domain_rand: bool = False,   # ball/blade friction, ball mass, control latency
         servo_rand: bool = False,    # softer, randomized servo gains and force limits
-        max_latency: int = 0,        # control latency: 0..max_latency extra steps (needs domain_rand)
+        max_latency: int = 0,        # control latency: min_latency..max_latency extra steps (needs domain_rand)
+        min_latency: int = 0,
+        start_joint_noise: float = 0.03,  # rad, uniform per joint at reset
+        home: str = "bent",          # "bent": trained home pose; "zero": the Cyberwave environment's upright start pose
         act_hist: int = 1,           # past actions in the observation
         ball_start_radius: float = 0.02,
         ball_start_speed: float = 0.03,
@@ -59,6 +62,8 @@ class PaddleBalanceEnv(gym.Env):
         self.render_mode = render_mode
         self.domain_rand, self.servo_rand = domain_rand, servo_rand
         self.max_latency, self.act_hist = max_latency, act_hist
+        self.min_latency = min(min_latency, max_latency)
+        self.start_joint_noise = start_joint_noise
         self.ball_start_radius, self.ball_start_speed = ball_start_radius, ball_start_speed
         self.push_speed, self.home_penalty, self.success_radius = push_speed, home_penalty, success_radius
 
@@ -80,7 +85,7 @@ class PaddleBalanceEnv(gym.Env):
         self._ball_body = m.body(scene.BALL_BODY).id
         jids = [m.joint(j).id for j in scene.ARM_JOINTS]
         self._q_lo, self._q_hi = m.jnt_range[jids, 0].copy(), m.jnt_range[jids, 1].copy()
-        self.home_q = scene.HOME_QPOS[:5].copy()
+        self.home_q = scene.HOME_QPOS[:5].copy() if home == "bent" else np.zeros(5)
         self._jaw_home = float(scene.HOME_QPOS[5])
         self.blade_radius = float(m.geom_size[self._blade][0])
         self.blade_half = float(m.geom_size[self._blade][1])
@@ -137,7 +142,7 @@ class PaddleBalanceEnv(gym.Env):
         m.body_inertia[self._ball_body] = n["ball_inertia"] * s
         m.geom_friction[self._ball_geom] = n["ball_fric"] * np.array([r.uniform(0.6, 1.4), 1, 1])
         m.geom_friction[self._blade] = n["blade_fric"] * np.array([r.uniform(0.6, 1.4), 1, 1])
-        self.action_delay = int(r.integers(0, self.max_latency + 1))
+        self.action_delay = int(r.integers(self.min_latency, self.max_latency + 1))
         if self.servo_rand:  # per joint: stiffness x0.03-1 (log-uniform), damping x0.3-1.5, force limit x0.6-1
             kp = n["gain"] * np.exp(r.uniform(np.log(0.03), 0.0, 5))
             kv = -n["bias"][:, 2] * r.uniform(0.3, 1.5, 5)
@@ -155,7 +160,7 @@ class PaddleBalanceEnv(gym.Env):
         m, d = self.model, self.data
         mujoco.mj_resetData(m, d)
 
-        q0 = self.home_q + r.uniform(-0.03, 0.03, 5)
+        q0 = self.home_q + r.uniform(-self.start_joint_noise, self.start_joint_noise, 5)
         d.qpos[self._q_adr] = q0
         d.qpos[self._jaw_qadr] = self._jaw_home
         self._q_target = q0.copy()
