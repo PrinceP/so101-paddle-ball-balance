@@ -6,6 +6,48 @@ policy is trained locally with PPO ([skrl](https://skrl.readthedocs.io)) on para
 
 Built for the Cyberwave hackathon (Simulation Track). Demo video: [`media/demo.mp4`](media/demo.mp4). Training progression: [`media/training_progress.mp4`](media/training_progress.mp4).
 
+## End to end
+
+**1. The scene is built on Cyberwave.** The environment "Ping Pong Balance on SO101" holds two digital twins: the SO-101 arm
+with a table-tennis paddle, and the ball. This image is rendered by Cyberwave's own environment viewer
+(`POST /api/v1/environments/{uuid}/preview`):
+
+![Cyberwave environment preview](docs/screenshots/cyberwave_environment_preview.png)
+
+**2. The scene is exported to MuJoCo and fixed.** The exported arm has position actuators without gains, so it collapses
+under its own weight. The servo model of the public SO-101 MJCF is applied in memory at load time
+(see [Fixes](#fixes-applied-to-the-exported-scene-in-memory-at-load-time)). The Cyberwave twin itself is not edited.
+
+**3. The policy is trained locally.** PPO on 72 parallel CPU MuJoCo environments, 15M steps in about 25 minutes.
+Six stages of training play the same episode; the curve is the success rate on held-out episodes
+([video](media/training_progress.mp4)):
+
+![Training progression](docs/screenshots/training_progress.png)
+
+**4. The trained policy balances the ball** for the whole 10 s episode while the ball is shoved every 2.5 s
+([demo video](media/demo.mp4)):
+
+![Trained policy](docs/screenshots/demo_policy.png)
+
+**5. The task goes back to Cyberwave.** `scripts/push_to_cyberwave.py` uploads the task code in `cyberwave_task/` to the RL task
+"SO101 Paddle Ball Balance". State of the task on the platform, read from the API:
+
+| Item | State |
+|---|---|
+| Source files | 38; scene, environment and RL entry points recognized |
+| Actions, observations, RL config | Custom accumulated joint-delta action (5), 19 observations, PPO with separated policy/value 2x256 tanh MLPs |
+| Task definition | Objective, metrics, rewards, success and failure checks, evaluation protocol (100 seeds, 90% required) |
+| Managed training | `training.py` and `training_options.json` uploaded; the platform serves the `rl:ppo` options. No cloud job has been run. |
+| Checkpoints | `ppo_v1` (as trained) and `ppo_v1_rlmodule` (same weights under the parameter names of the task's `rl_cfg.py` model) |
+| Controller | Not published. The platform requires a finalized policy artifact manifest, which is backed by a platform evaluation. |
+
+**6. The platform's own export runs the policy.** The task export downloaded from Cyberwave runs under
+[mjlab](https://github.com/mujocolab/mjlab) (MuJoCo Warp, GPU) with the trained policy: the ball stays on the paddle
+for the full 10 s in every environment (`scripts/test_cyberwave_task.py`). `scripts/check_checkpoint_fits_task.py` builds the
+model that the task's `rl_cfg.py` declares, loads `ppo_v1_rlmodule` with strict key matching, and gets the same action means as `ppo_v1`.
+
+Not done: the policy has not been run by a hosted Cyberwave controller or in a Cyberwave cloud simulation.
+
 ## Results
 
 Policy `weights/ppo_v1` (skrl PPO, 15M steps, about 25 minutes on a laptop CPU), 200 held-out episodes per row:
@@ -67,6 +109,7 @@ uv venv .venv-mjlab --python 3.12 && uv pip install --python .venv-mjlab/bin/pyt
 | `cyberwave_task/` | The task code uploaded to the Cyberwave RL task (mjlab env config, custom action and observations, rewards, resets) |
 | `cyberwave_task/training.py`, `training_options.json` | Cloud-training adapter: `run_training(job, output_dir, on_progress)`, a self-contained PyTorch PPO on the task's mjlab env, and its `rl:ppo` options |
 | `scripts/make_training_video.py` | Renders the training-progression video from the checkpoints of a run |
+| `scripts/check_checkpoint_fits_task.py` | Checks a checkpoint against the model in the task's `rl_cfg.py`, and converts it to that model's parameter names |
 | `scripts/push_to_cyberwave.py` | Uploads `cyberwave_task/`, the specs and a checkpoint to the Cyberwave RL task |
 | `scripts/test_cyberwave_task.py` | Runs the Cyberwave task export locally under mjlab with a checkpoint |
 | `scripts/mirror_to_cyberwave.py` | Replays the policy and mirrors the arm onto the Cyberwave twin (playground mode) |

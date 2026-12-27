@@ -308,7 +308,15 @@ RL_CONFIG_SPEC: dict[str, Any] = {
     'network': {
         'architecture': 'mlp',
         'blocks': {
-            'shared': {
+            'policy': {
+                'type': 'mlp',
+                'layer_norm_position': 'pre',
+                'layers': [
+                    {'activation': 'Tanh', 'layer_norm': False, 'units': 256},
+                    {'activation': 'Tanh', 'layer_norm': False, 'units': 256},
+                ],
+            },
+            'value': {
                 'type': 'mlp',
                 'layer_norm_position': 'pre',
                 'layers': [
@@ -319,7 +327,7 @@ RL_CONFIG_SPEC: dict[str, Any] = {
         },
         'library': 'rlmodule',
         'output': {'initial_log_std': -0.69, 'max_log_std': 2.0, 'min_log_std': -20.0},
-        'topology': 'shared',
+        'topology': 'separated',
     },
     'schema_version': 1,
     'trainer': {'checkpoint_interval': 'auto', 'timesteps': 200000, 'write_interval': 'auto'},

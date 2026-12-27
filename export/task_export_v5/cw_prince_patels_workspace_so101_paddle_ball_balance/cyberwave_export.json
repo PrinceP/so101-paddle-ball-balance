@@ -50,9 +50,8 @@
   "environment_name": "Ping Pong Balance on SO101",
   "environment_uuid": "2aa2bbab-04e8-4582-9b04-57572b289f60",
   "generated_sha256": {
-    "__init__.py": "77bd9d4368abba8df50d77d04f27fb2389dcd0976097db38b73b03329df2be49",
+    "__init__.py": "9dabd6478c47833eb5a4a07b842dbc126ba5f158f1962038ec6831923725b2bf",
     "registry.py": "ec4afc8bde29f555e321f339e02e92f1e831c5c216d59a45dfe0befcbc9d1276",
-    "rl_cfg.py": "98f5baf296bd344c92c5930734bfca9927f8c2498c2c4f3173d5304b4a0643f8",
     "task_sources/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "has_mujoco_scene": true,
@@ -98,7 +97,7 @@
     "observations.py": "cyberwave",
     "params.py": "cyberwave",
     "registry.py": "cyberwave",
-    "rl_cfg.py": "cyberwave",
+    "rl_cfg.py": "user",
     "scene_bindings.py": "cyberwave",
     "scene_cfg.py": "cyberwave",
     "task_export/__init__.py": "cyberwave",
@@ -127,11 +126,11 @@
   ],
   "registry_path": "registry.py",
   "reserved_sha256": {
-    "CYBERWAVE.md": "d171ca1db3f860ffafd28bef832df177260789f27e01b7258abc3993b70920ee",
+    "CYBERWAVE.md": "b8887f52e1302894812b65a84784c42e8ae6a40aba47b2a7e2307b8f504aa7e9",
     "actions.py": "c96d4ac0b9058f35f3eddbe6dd55dfa7e17a8c64133e91a332ce22df1fd40d0f",
     "observations.py": "1eda365e7f13f1c7ab38b7ffa1ddfa41b8a94a1d611e16fb8d872d821e432b90",
     "params.py": "2ee45f7513e3918fa2cad78c2c7f2c5b9d38b5d78331b270c6db06caabc9eeb3",
-    "scene_bindings.py": "6190919bc1731ef1c09e264a6c065dc10a8c350bbaa2f29175535c5f47dd934e"
+    "scene_bindings.py": "1fdf0cf971c4ffaa31c33c6f7d9b0a33cd8dc5690cbd56cc3d4c62cd3cc5c62f"
   },
   "rl_cfg_factory": "make_rl_cfg",
   "rl_cfg_path": "rl_cfg.py",
@@ -181,7 +180,7 @@
     }
   ],
   "schema_version": 2,
-  "source_updated_at": "2026-12-26T18:38:01+00:00",
+  "source_updated_at": "2026-12-27T02:51:59+00:00",
   "task_id": "cw_prince_patels_workspace_so101_paddle_ball_balance",
   "task_name": "SO101 Paddle Ball Balance",
   "task_params": {},

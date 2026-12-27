@@ -14,7 +14,6 @@ export (edit the RL Task page instead of the files):
 - ``observations.py``
 - ``params.py``
 - ``registry.py``
-- ``rl_cfg.py``
 - ``scene_bindings.py``
 - ``scene_cfg.py``
 - ``task_export/**``
