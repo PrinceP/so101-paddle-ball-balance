@@ -20,6 +20,45 @@ Built for the Cyberwave hackathon (Simulation Track).
 | [Local demo](media/demo.mp4), 30 s | [GIF](docs/gifs/demo.gif) |
 | [Submission video](media/submission.mp4) | [GIF](docs/gifs/submission.gif) (6x speed) |
 
+## Architecture
+
+The assets and the environment are built on Cyberwave. The scene is exported and the policy is trained on a local PC.
+The trained policy then runs the arm twin in the Cyberwave cloud simulation through the SDK.
+
+```mermaid
+%%{init: {"theme": "base", "flowchart": {"nodeSpacing": 40, "rankSpacing": 45, "curve": "basis"}, "themeVariables": {"fontFamily": "DejaVu Sans, Arial", "fontSize": "20px", "lineColor": "#3b4a63", "clusterBkg": "#f7f9fc", "clusterBorder": "#9fb3d1", "edgeLabelBackground": "#ffffff"}}}%%
+flowchart LR
+  subgraph S1["1. Build on Cyberwave"]
+    A1["Assets<br/>SO-101 arm with paddle,<br/>table-tennis ball"]
+    A2["Environment<br/>Ping Pong Balance on SO101<br/>two digital twins"]
+    A3["RL task<br/>SO101 Paddle Ball Balance"]
+  end
+  subgraph S2["2. Train on a local PC"]
+    B1["MuJoCo scene<br/>exported from Cyberwave,<br/>SO-101 servo model added"]
+    B2["PPO training<br/>parallel CPU MuJoCo sims<br/>gives the policy weights"]
+  end
+  subgraph S3["3. Run in the Cyberwave cloud simulation"]
+    C1["Bridge on the local PC<br/>policy acts on a local copy of the scene<br/>that runs ahead by the command delay"]
+    C2["Cyberwave cloud MuJoCo simulation<br/>arm twin and ball twin,<br/>shown in Simulate mode"]
+  end
+
+  A1 --> A2
+  A2 --> A3
+  A2 -- "export scene" --> B1
+  B1 --> B2
+  B2 -. "task code, training adapter,<br/>checkpoints, servo gains" .-> A3
+  B2 -- "policy" --> C1
+  C1 -- "joint targets, 50 Hz<br/>Cyberwave SDK" --> C2
+  C2 -- "joint and ball state<br/>about 0.5 s old" --> C1
+
+  classDef cw fill:#e6f0ff,stroke:#2f6fde,color:#0b2a66,stroke-width:2px;
+  classDef pc fill:#eaf7ee,stroke:#2e8b57,color:#0f3d24,stroke-width:2px;
+  class A1,A2,A3,C2 cw;
+  class B1,B2,C1 pc;
+```
+
+The same diagram as an image: [`docs/gifs/architecture.png`](docs/gifs/architecture.png), source [`docs/architecture.mmd`](docs/architecture.mmd).
+
 ## End to end
 
 **1. The scene is built on Cyberwave.** The environment "Ping Pong Balance on SO101" holds two digital twins: the SO-101 arm
@@ -138,6 +177,21 @@ uv run python scripts/train.py --name ppo_v1 --total-steps 15e6
 uv run tensorboard --logdir runs
 uv run python scripts/evaluate.py weights/ppo_v1/final_agent.pt --episodes 200
 uv run python scripts/make_demo.py weights/ppo_v1/final_agent.pt --out media/demo.mp4
+```
+
+To balance the ball in the Cyberwave cloud simulation (needs a Cyberwave account with this environment, and a `.env` file with
+`CYBERWAVE_API_KEY` and `CYBERWAVE_API_BASE_URL`; a simulation uses credits and is stopped at the end):
+
+```bash
+uv run python scripts/drive_cyberwave_sim.py weights/ppo_v6_quiet/final_agent.pt --fake --seconds 60   # local rehearsal, no account needed
+uv run python scripts/drive_cyberwave_sim.py weights/ppo_v6_quiet/final_agent.pt --seconds 60          # the real Cyberwave simulation
+```
+
+The policy for the Cyberwave simulation was trained with:
+
+```bash
+uv run python scripts/train.py --name ppo_v6_quiet --total-steps 8e6 --home zero --max-latency 2 --act-hist 3 \
+  --start-joint-noise 0.01 --servo-rand --push-speed 0.05 --action-scale 0.006 --action-rate-penalty 0.1 --action-penalty 0.1
 ```
 
 To run the Cyberwave task export under mjlab (separate environment, needs a CUDA GPU):

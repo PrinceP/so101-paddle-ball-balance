@@ -1,0 +1,29 @@
+%%{init: {"theme": "base", "flowchart": {"nodeSpacing": 40, "rankSpacing": 45, "curve": "basis"}, "themeVariables": {"fontFamily": "DejaVu Sans, Arial", "fontSize": "20px", "lineColor": "#3b4a63", "clusterBkg": "#f7f9fc", "clusterBorder": "#9fb3d1", "edgeLabelBackground": "#ffffff"}}}%%
+flowchart LR
+  subgraph S1["1. Build on Cyberwave"]
+    A1["Assets<br/>SO-101 arm with paddle,<br/>table-tennis ball"]
+    A2["Environment<br/>Ping Pong Balance on SO101<br/>two digital twins"]
+    A3["RL task<br/>SO101 Paddle Ball Balance"]
+  end
+  subgraph S2["2. Train on a local PC"]
+    B1["MuJoCo scene<br/>exported from Cyberwave,<br/>SO-101 servo model added"]
+    B2["PPO training<br/>parallel CPU MuJoCo sims<br/>gives the policy weights"]
+  end
+  subgraph S3["3. Run in the Cyberwave cloud simulation"]
+    C1["Bridge on the local PC<br/>policy acts on a local copy of the scene<br/>that runs ahead by the command delay"]
+    C2["Cyberwave cloud MuJoCo simulation<br/>arm twin and ball twin,<br/>shown in Simulate mode"]
+  end
+
+  A1 --> A2
+  A2 --> A3
+  A2 -- "export scene" --> B1
+  B1 --> B2
+  B2 -. "task code, training adapter,<br/>checkpoints, servo gains" .-> A3
+  B2 -- "policy" --> C1
+  C1 -- "joint targets, 50 Hz<br/>Cyberwave SDK" --> C2
+  C2 -- "joint and ball state<br/>about 0.5 s old" --> C1
+
+  classDef cw fill:#e6f0ff,stroke:#2f6fde,color:#0b2a66,stroke-width:2px;
+  classDef pc fill:#eaf7ee,stroke:#2e8b57,color:#0f3d24,stroke-width:2px;
+  class A1,A2,A3,C2 cw;
+  class B1,B2,C1 pc;
